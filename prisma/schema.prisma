@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id                String   @id @default(cuid())
+  title             String
+  slug              String   @unique
+  coverImage        String   @default("/uploads/default-cover.jpg")
+  heroVideo         String   @default("")
+  videoEmbed        String   @default("")
+  videoPlatform     String   @default("youtube")
+  category          String   @default("Commercial")
+  year              Int      @default(2025)
+  clientName        String   @default("")
+  productionCompany String   @default("")
+  role              String   @default("Videographer")
+  description       String   @default("")
+  btsGallery        String   @default("[]")
+  credits           String   @default("{}")
+  tags              String   @default("[]")
+  isFeatured        Boolean  @default(false)
+  isPinned          Boolean  @default(false)
+  order             Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

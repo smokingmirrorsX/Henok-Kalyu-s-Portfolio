@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-fraunces: var(--font-fraunces);
+  --font-outfit: var(--font-outfit);
+  --font-dm-mono: var(--font-dm-mono);
+  --color-bg-primary: #0A0A0A;
+  --color-bg-card: #111111;
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #B8B8B8;
+  --color-text-muted: #888888;
+  --color-gold: #C9A84C;
+  --color-gold-dark: #B8860B;
+  --color-indigo: #6366F1;
+  --color-indigo-hover: #4F46E5;
+  --color-border: #2A2A2A;
+  --color-border-light: #333333;
+  --color-nav-text: #E0E0E0;
+}
+
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-card: #111111;
+  --text-primary: #F5F5F5;
+  --text-secondary: #B8B8B8;
+  --text-muted: #888888;
+  --gold: #C9A84C;
+  --gold-dark: #B8860B;
+  --indigo: #6366F1;
+  --indigo-hover: #4F46E5;
+  --border: #2A2A2A;
+  --border-light: #333333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-outfit), sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(201, 168, 76, 0.3);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Gold rule gradient */
+.gold-rule {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #C9A84C 50%, transparent 100%);
+}
+
+/* Underline input style */
+.input-underline {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #333;
+  color: #F5F5F5;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 16px;
+  padding: 12px 0;
+  outline: none;
+  transition: border-color 0.3s ease;
+  width: 100%;
+}
+.input-underline:focus {
+  border-bottom-color: #C9A84C;
+}
+.input-underline::placeholder {
+  color: #666;
+}
+
+/* No scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
